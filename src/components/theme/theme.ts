@@ -8,10 +8,6 @@ import { ThemeInput } from "./input";
 import { ThemePagination } from "./pagination";
 import { themeOtherShadows, ThemeOtherShadows } from "./shadows";
 
-declare module "@mantine/core" {
-  export interface MantineThemeOther extends ThemeOtherShadows {}
-}
-
 export const theme: MantineThemeOverride = {
   defaultRadius: "xs",
   components: {
@@ -32,5 +28,5 @@ export const theme: MantineThemeOverride = {
   // - https://github.com/mantinedev/mantine/discussions/2288#discussioncomment-3917760
   other: {
     ...themeOtherShadows,
-  },
+  } as ThemeOtherShadows,
 };
